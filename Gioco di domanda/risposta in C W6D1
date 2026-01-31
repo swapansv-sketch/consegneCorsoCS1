@@ -1,0 +1,94 @@
+/*Swapan Alam Data:28/01/2026  Gioco di domanda/risposta in C W6D1 */
+
+#include <stdio.h>/*Libreria per input/output (printf, scanf)*/
+#include <ctype.h>/*Libreria per funzioni sui caratteri (toupper)*/
+
+void presentazione(){ /*
+ Funzione che mostra il messaggio di benvenuto del gioco
+*/
+    printf("Benvenuto al gioco di domande/risposte!\n");
+    printf("Rispondi alle domande e accumula il tuo punteggio!\n\n");
+}
+
+char menu_scelta(){ /*
+ Funzione che mostra il menu e restituisce la scelta dell'utente
+*/
+    char scelta;/*Variabile per memorizzare la scelta dell'utente*/
+    printf("Menu di scelta: \n");
+    printf("A) iniziare una nuova partita \n");
+    printf("B) uscire dal gioco\n");
+    printf("Scelta: ");
+    scanf("%c", &scelta);/*Legge il carattere scelto dall'utente*/
+    return scelta;/* Ritorna la scelta al main*/
+}
+
+/*
+ Funzione che gestisce il giocatore e il quiz
+ Restituisce il punteggio finale
+*/
+int giocatore(){
+    char nome[50];/*Array di caratteri per il nome del giocatore*/
+    int punteggio = 0;/*Punteggio iniziale*/
+    printf("\ninserisci il tuo nome: ");
+    scanf("%s",nome); /* Legge il nome*/
+    printf("\nCiao, %s!iniziamo il gioco!\n", nome);
+
+    printf("\nDomanda 1: Quale e la capitale dell'Italia?\n");
+    printf("A)Roma\nB)Milano\nC)Parigi\n");
+    printf("Risposta: ");
+    char risposta_utente;
+    scanf(" %c", &risposta_utente);
+    if (toupper(risposta_utente) =='A') { /*Controllo della risposta */
+        printf("Risposta Corretta!\n");
+        punteggio++;/*aumenta il puteggio*/
+    } else{
+        printf("Risposta Sbagliata!\n"); /*se la scelta e' diversa dal A */
+    }
+
+ printf("\nDomanda 2: Quanto fa 2+2\n");
+    printf("A)3\nB)4\nC)5\n");
+    printf("Risposta: ");
+    scanf(" %c", &risposta_utente);
+    if (toupper(risposta_utente) =='B'){
+        printf("Risposta Corretta!\n");
+        punteggio++;
+    } else{
+        printf("Risposta Sbagliata!\n");
+    }
+
+     printf("\nDomanda 3: chi ha scritto la divana commedia?\n");
+    printf("A)Dante Alighieri\nB)Leonardo Da Vinci\nC)Michelangelo\n");
+    printf("Risposta: ");
+    scanf(" %c", &risposta_utente);
+    if (toupper(risposta_utente) =='A'){
+        printf("Risposta Corretta!\n");
+        punteggio++;
+    } else{
+        printf("Risposta Sbagliata!\n");
+    }
+     printf("\nHai totalizzato %d punti\n",punteggio);/*Stampa del punteggio finale*/
+     return punteggio;/*Ritorna il punteggio al main*/
+   
+}
+int main(){ 
+    char scelta;/*Variabile per memorizzare la scelta del menu*/
+
+    presentazione(); /* Mostra il messaggio iniziale*/
+ /* Ciclo che continua finché l'utente non sceglie di uscire*/
+    do {
+        scelta = menu_scelta();
+        switch (toupper(scelta)){ /*Switch sulla scelta */
+        case 'A':
+                giocatore();/*Avvia il quiz*/
+            break;
+        case 'B':
+            printf("Arrivederci!\n");
+            break;
+            default:
+            printf("Scelta non valida. Riprova.\n");
+        }
+    } while (toupper(scelta) != 'B'); /*Esce solo se l'utente sceglie B*/
+    return 0;/*Fine del programma*/
+    
+    
+}
