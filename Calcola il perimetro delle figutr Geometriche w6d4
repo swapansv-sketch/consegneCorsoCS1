@@ -1,0 +1,29 @@
+#Swapan Alam  Data:31/01/2026  essercizio w6d4 Python
+import math #importo math per il Pi greco
+print("Calcola il perimetro delle figutr Geometriche! ") #stampo il nome del programma 
+print("Scegli la figura") #stampo istruzioni per la scelta
+print("1 - Quadrato") #le opzioni di scelte
+print("2 - Cerchio")
+print("3 - Rettangolo")
+
+scelta = input("inseriscio il numero delle figura: ")#chiedo di inserire uno delle opzioni presentate con input
+
+if scelta == '1': # se viene scelto la figura 1
+    lato = float(input("Inserisci il lato del quadrato: ")) #aggiungendo float mi permette di avere un valore con virigole
+    perimetro = lato*4 #dal input inserito fare x4
+    print("il perimetrodel quadrato e': ",perimetro) #il risultato del perimetro verra stampato
+
+elif scelta =='2' :# se viene scelto la figura 2
+    raggio = float(input("Inserisci il raggio del cerchio: "))#chiedo di inserire il valore del raggio con input
+    circonferenza= 2* math.pi *raggio #richiamo il PiGreco e con il valore del raggio mi permette di fare il calcolo
+    print("la circoferenza del cerchio e': ",circonferenza) #viene stampato il risultato
+
+elif scelta =='3':# se viene scelto la figura 3
+    base = float(input("Inserisci il base del rettangolo: "))#chiedo di inserire il valore della base con input
+    altezza = float(input("Inserisci l'altezza del rettangolo: "))#chiedo di inserire il valore dell'altezza con input
+    perimetror = 2*base + 2*altezza #viene eseguito il calcolo dai valori inseriti 
+    print("il perimetro del rettangolo e' : ",perimetror) #stampa il risultato 
+
+else:
+    print("scelta non valida!")#se non viene scelto tra le 3 opzione stampa "scelta non valida"
+
